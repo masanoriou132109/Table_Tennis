@@ -3,6 +3,34 @@
 輸入桌球比賽轉播影片,即時輸出球桌桌面的 4 個角點座標(可再算 homography 做視角矯正)。
 轉播畫面會有 zoom in/out 與角度移動,因此採「4 角點 + 可見性」的標註與模型設計。
 
+## 比賽記錄工具 (recorder_qt)
+
+記錄工具放在教授的 repo (`external/PingPongTracker/`, 分支 `table-detection`), 本 repo 不追蹤那個資料夾。
+完整說明 (安裝、模型、操作、快捷鍵、輸出格式) 見 `external/PingPongTracker/recorder_qt/README.md`。
+
+開啟方式 (在教授 repo 根目錄, 用本 repo 的 `.venv`):
+
+範例 (v2, 用本 repo 的球模型, 不給影片路徑 → 跳出視窗選影片):
+
+```bash
+cd external/PingPongTracker
+../../.venv/bin/python -m recorder_qt --ui v2 --ball-model ../../Models/BallDetector_rfdetr_20260930.mlpackage
+```
+
+桌面模型不用給: 會用第一次啟動時自動下載的 v4。不要用 `--table-model` 指定本 repo 的 `Models/TableDetector.mlpackage`,
+那樣模型代號不同, 已經分析過的影片會整支重新分析。
+
+其他寫法:
+
+```bash
+../../.venv/bin/python -m recorder_qt 影片路徑                       # 預設新版介面 (v2)
+../../.venv/bin/python -m recorder_qt 影片路徑 --ui v1               # 舊版介面
+../../.venv/bin/python -m recorder_qt 影片路徑 --ball-model 球模型路徑  # 第一次指定球模型, 之後會記住
+```
+
+`.venv` 需要另外裝: `pip install pyside6-essentials qt-material qtawesome openpyxl coremltools gdown`。
+球模型在 Mac 上用 `Models/BallDetector_rfdetr_20260930.mlpackage`; 桌面模型第一次啟動會自動下載。
+
 ## 角點順序約定(重要)
 
 所有標註與模型輸出一律遵守固定語意順序,這是計算 homography 的依據:
