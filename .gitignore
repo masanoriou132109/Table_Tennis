@@ -52,3 +52,6 @@ data/regression/
 data/frames_v3/
 data/labelme_v3/
 logs/
+
+# 密鑰 (Google OAuth 等), 不進 git
+.env
